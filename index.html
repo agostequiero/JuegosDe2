@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juegos de a dos xd</title>
+<style>
+:root {
+  --bg-a: #060914;
+  --bg-b: #09162b;
+  --bg-c: #160d2c;
+  --panel: rgba(12, 21, 42, .76);
+  --panel-2: rgba(18, 29, 56, .9);
+  --soft: rgba(255, 255, 255, .06);
+  --line: rgba(150, 180, 255, .16);
+  --line-strong: rgba(145, 101, 255, .48);
+  --text: #f5f7ff;
+  --muted: #9ba9ca;
+  --accent: #935cff;
+  --accent-2: #40d8ff;
+  --good: #38f59b;
+  --danger: #ff5d89;
+  --shadow: rgba(0, 0, 0, .38);
+  --radius: 8px;
+}
+
+body.secret {
+  --bg-a: #fff4f7;
+  --bg-b: #ffdce9;
+  --bg-c: #fff8ef;
+  --panel: rgba(255, 255, 255, .64);
+  --panel-2: rgba(255, 250, 252, .92);
+  --soft: rgba(255, 117, 176, .1);
+  --line: rgba(215, 88, 145, .24);
+  --line-strong: rgba(255, 105, 172, .45);
+  --text: #2b2230;
+  --muted: #746371;
+  --accent: #ff6faf;
+  --accent-2: #ffb1cf;
+  --good: #ff8b72;
+  --shadow: rgba(176, 74, 119, .18);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 32rem),
+    radial-gradient(circle at 84% 18%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent 30rem),
+    linear-gradient(135deg, var(--bg-a), var(--bg-b) 48%, var(--bg-c));
+  overflow-x: hidden;
+  transition: background 2.2s ease, color 1.5s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -12vmax;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 12%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 34%),
+    linear-gradient(245deg, transparent 19%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 41%);
+  filter: blur(10px);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .2;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--text) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--text) 12%, transparent) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(circle, black, transparent 72%);
+}
+
+button, input { font: inherit; }
+button { border: 0; }
+
+.particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  left: var(--x);
+  bottom: -42px;
+  color: var(--accent-2);
+  font-size: var(--size);
+  opacity: var(--alpha);
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--accent-2) 85%, transparent));
+  animation: floatUp var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  width: min(1380px, 100%);
+  margin: 0 auto;
+  padding: 22px;
+}
+
+.topbar,
+.hero,
+.panel,
+.memory,
+.auth-card,
+.chat-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 20px 50px var(--shadow);
+  backdrop-filter: blur(22px);
+}
+
+.topbar {
+  position: relative;
+  z-index: 5;
+  min-height: 74px;
+  display: grid;
+  grid-template-columns: 230px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.brand,
+.nav,
+.profile,
+.status {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 11px;
+  font-weight: 800;
+}
+
+.logo,
+.avatar,
+.mini-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 42%, transparent);
+}
+
+.logo { width: 38px; height: 38px; }
+.avatar { width: 52px; height: 52px; font-weight: 800; border-radius: 50%; }
+.mini-avatar { width: 42px; height: 42px; font-weight: 800; border-radius: 50%; }
+
+.nav {
+  justify-content: center;
+  gap: 8px;
+}
+
+.nav button,
+.btn,
+.ghost,
+.chat-btn,
+.mode-btn {
+  min-height: 38px;
+  padding: 0 13px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--panel-2) 72%, transparent);
+  cursor: pointer;
+  transition: transform .22s ease, box-shadow .22s ease, background .22s ease, border-color .22s ease;
+}
+
+.nav button:hover,
+.nav .active,
+.btn:hover,
+.ghost:hover,
+.chat-btn:hover,
+.mode-btn:hover,
+.mode-btn.active {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.btn.primary,
+.form-submit {
+  color: white;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.profile {
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.status {
+  gap: 7px;
+  color: var(--good);
+  font-size: .8rem;
+  margin-top: 3px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--good);
+  box-shadow: 0 0 10px var(--good);
+}
+
+.offline .dot {
+  background: var(--muted);
+  box-shadow: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr 330px;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.player-card,
+.news-card {
+  padding: 16px;
+}
+
+.player-card {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 13px;
+  align-items: center;
+}
+
+.level {
+  width: max-content;
+  margin-top: 8px;
+  padding: 5px 9px;
+  color: var(--text);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  font-size: .78rem;
+}
+
+.hero {
+  position: relative;
+  min-height: 190px;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 25% 35%, color-mix(in srgb, var(--accent) 42%, transparent), transparent 22rem),
+    radial-gradient(circle at 78% 30%, color-mix(in srgb, var(--accent-2) 28%, transparent), transparent 22rem);
+  animation: heroGlow 8s ease-in-out infinite alternate;
+}
+
+h1 {
+  margin: 10px 0 8px;
+  text-align: center;
+  font-size: clamp(2.3rem, 5vw, 4.45rem);
+  line-height: .95;
+  letter-spacing: 0;
+  text-shadow: 0 0 28px color-mix(in srgb, var(--accent-2) 46%, transparent);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.news-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  box-shadow: 0 20px 50px var(--shadow);
+}
+
+.news-grid,
+.main-grid,
+.games-grid,
+.stats-grid,
+.memory-hud,
+.versus {
+  display: grid;
+  gap: 12px;
+}
+
+.news-grid {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 14px;
+}
+
+.news-item,
+.game-card,
+.friend,
+.stat-box,
+.message,
+.versus-player,
+.hud {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+}
+
+.news-item { overflow: hidden; min-height: 110px; }
+.thumb {
+  height: 66px;
+  display: grid;
+  place-items: center;
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+.news-item p { margin: 9px; font-weight: 700; font-size: .84rem; }
+
+.main-grid {
+  grid-template-columns: minmax(0, 1.18fr) minmax(300px, .82fr) minmax(320px, 1fr);
+  margin-top: 18px;
+}
+
+.panel,
+.memory { padding: 20px; }
+
+.panel-head,
+.memory-top,
+.modal-head,
+.compare-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+h2 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.08rem;
+  text-transform: uppercase;
+}
+
+.search {
+  position: relative;
+  min-width: min(100%, 250px);
+}
+
+.search input,
+.field input,
+.chat-compose input {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  outline: 0;
+  background: color-mix(in srgb, var(--panel-2) 74%, transparent);
+}
+
+.search input { padding-left: 38px; }
+.search span {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  color: var(--muted);
+  transform: translateY(-50%);
+}
+
+.games-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 16px;
+}
+
+.game-card {
+  min-height: 176px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.game-card:hover {
+  transform: perspective(900px) rotateX(3deg) rotateY(-4deg) translateY(-4px);
+  border-color: var(--line-strong);
+  box-shadow: 0 18px 34px var(--shadow), 0 0 26px color-mix(in srgb, var(--accent-2) 24%, transparent);
+}
+
+.game-art {
+  height: 108px;
+  display: grid;
+  place-items: center;
+  font-size: 2.2rem;
+  background: var(--art);
+}
+
+.game-body { padding: 12px; }
+.game-body h3 { margin: 0 0 8px; }
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.friends-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.friend {
+  display: grid;
+  grid-template-columns: 42px 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+}
+
+.friend.offline { opacity: .65; }
+.friend small { color: var(--muted); }
+.chat-btn { padding: 0 10px; min-width: 42px; }
+
+.score-line,
+.compare-card {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--panel-2) 68%, transparent);
+}
+
+.score-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.stats-grid {
+  grid-template-columns: 1fr 1fr;
+  margin-top: 12px;
+}
+
+.stat-box {
+  min-height: 92px;
+  padding: 14px;
+}
+
+.stat-box span,
+.hud span,
+.versus-player span {
+  display: block;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+.stat-box strong,
+.hud strong,
+.versus-player strong {
+  display: block;
+  margin-top: 7px;
+  font-size: 1.55rem;
+}
+
+.graph {
+  height: 118px;
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.bar {
+  flex: 1;
+  height: var(--h);
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 34%, transparent);
+  animation: pulse 2.8s ease-in-out infinite;
+}
+
+.versus {
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.versus-player { padding: 11px; }
+.versus-mark { color: var(--accent); font-weight: 800; }
+.leader-note { margin: 10px 0 0; color: var(--muted); }
+
+.memory {
+  margin-top: 18px;
+}
+
+.memory-title p {
+  margin: 7px 0 0;
+  color: var(--muted);
+}
+
+.memory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.memory-hud {
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 18px;
+}
+.hud { min-height: 58px; padding: 10px 12px; }
+
+.memory-board-wrap {
+  display: grid;
+  place-items: center;
+  margin-top: 16px;
+}
+
+.memory-grid {
+  --cols: 4;
+  width: min(100%, 760px);
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: clamp(6px, 1.2vw, 10px);
+}
+
+.memory-card {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+  perspective: 700px;
+}
+
+.memory-card-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.memory-card.flipped .memory-card-inner,
+.memory-card.matched .memory-card-inner { transform: rotateY(180deg); }
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  backface-visibility: hidden;
+  overflow: hidden;
+}
+
+.front {
+  background:
+    radial-gradient(circle at 30% 25%, rgba(255, 255, 255, .24), transparent 22%),
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 86%, #101627), color-mix(in srgb, var(--accent-2) 74%, #101627));
+}
+.front::before { content: "✦"; color: rgba(255, 255, 255, .75); font-size: clamp(1rem, 3vw, 2rem); }
+.back {
+  transform: rotateY(180deg);
+  border: 1px solid var(--line-strong);
+  background: var(--panel-2);
+  font-size: clamp(1.25rem, 4vw, 2.2rem);
+}
+.matched { pointer-events: none; animation: matched .48s ease; }
+.shake { animation: shake .38s ease; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: none;
+  place-items: center;
+  padding: 18px;
+  background: rgba(0, 0, 0, .52);
+  backdrop-filter: blur(12px);
+}
+.modal-backdrop.open { display: grid; }
+.auth-card { width: min(100%, 460px); overflow: hidden; }
+.chat-card { width: min(100%, 540px); overflow: hidden; }
+.modal-head {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.modal-body { padding: 16px; }
+
+.auth-tabs,
+.provider-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.provider-grid { margin-bottom: 12px; }
+.auth-tabs { margin: 14px 0; }
+.auth-tab.active { color: white; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.auth-form { display: none; gap: 12px; }
+.auth-form.active { display: grid; }
+.field { display: grid; gap: 7px; }
+.field label { color: var(--muted); font-size: .85rem; }
+.form-submit { min-height: 44px; border-radius: var(--radius); cursor: pointer; }
+.auth-note { margin: 12px 0 0; color: var(--muted); font-size: .84rem; }
+
+.chat-messages {
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow: auto;
+  padding-right: 4px;
+}
+.message {
+  max-width: 82%;
+  padding: 9px 11px;
+}
+.message.mine {
+  align-self: flex-end;
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.message small { display: block; margin-bottom: 3px; color: var(--muted); }
+.chat-compose {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 30;
+  max-width: min(92vw, 440px);
+  padding: 13px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+  box-shadow: 0 18px 46px var(--shadow);
+  transform: translate(-50%, 18px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.hidden { display: none !important; }
+
+@keyframes drift { from { transform: translate(-1%, -1%) rotate(-1deg); } to { transform: translate(2%, 1%) rotate(1deg); } }
+@keyframes floatUp { to { transform: translate(18px, -112vh) rotate(360deg); } }
+@keyframes heroGlow { from { transform: scale(1); opacity: .85; } to { transform: scale(1.08); opacity: 1; } }
+@keyframes pulse { 50% { transform: scaleY(.72); opacity: .72; } }
+@keyframes matched { 50% { transform: scale(1.08); } }
+@keyframes shake {
+  20% { transform: translateX(-5px) rotate(-1deg); }
+  40% { transform: translateX(5px) rotate(1deg); }
+  60% { transform: translateX(-4px) rotate(-1deg); }
+  80% { transform: translateX(4px) rotate(1deg); }
+}
+
+@media (max-width: 1120px) {
+  .topbar,
+  .hero-grid,
+  .main-grid { grid-template-columns: 1fr; }
+  .brand, .nav, .profile { justify-content: center; }
+  .hero { order: -1; }
+}
+
+@media (max-width: 760px) {
+  .app { padding: 12px; }
+  .games-grid,
+  .news-grid,
+  .stats-grid,
+  .memory-hud,
+  .versus,
+  .provider-grid,
+  .auth-tabs { grid-template-columns: 1fr; }
+  .panel-head,
+  .memory-top,
+  .score-line { align-items: stretch; flex-direction: column; }
+  .search { width: 100%; }
+  .friend { grid-template-columns: 42px 1fr; }
+  .friend button { grid-column: span 2; width: 100%; }
+  .chat-compose { grid-template-columns: 1fr; }
+  .nav { display: grid; grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="particles" id="particles" aria-hidden="true"></div>
+
+<main class="app">
+  <nav class="topbar">
+    <div class="brand"><div class="logo">🎮</div><span>JuegosPro</span></div>
+    <div class="nav">
+      <button class="active" type="button">⌂ Inicio</button>
+      <button type="button">♟ Perfil</button>
+      <button type="button">⌁ Notificaciones</button>
+      <button type="button">⚙ Ajustes</button>
+    </div>
+    <div class="profile">
+      <div>
+        <strong id="topName">Invitado</strong>
+        <div class="status"><span class="dot"></span><span id="topStatus">Sin sesion</span></div>
+      </div>
+      <div class="avatar" id="topAvatar">?</div>
+      <button class="btn primary" id="authBtn" type="button">Login</button>
+      <button class="ghost hidden" id="logoutBtn" type="button">Salir</button>
+    </div>
+  </nav>
+
+  <section class="hero-grid">
+    <aside class="panel player-card">
+      <div class="avatar" id="playerAvatar">?</div>
+      <div>
+        <strong id="playerName">Invitado</strong>
+        <div class="status"><span class="dot"></span><span id="playerStatus">Inicia sesion</span></div>
+        <div class="level" id="playerLevel">Nivel 0</div>
+      </div>
+    </aside>
+
+    <header class="hero">
+      <div>
+        <div style="text-align:center;font-size:2.3rem">🎮</div>
+        <h1>Juegos de a dos xd</h1>
+        <p class="subtitle">Multiplayer, chat, amigos y partidas rapidas para compartir</p>
+      </div>
+    </header>
+
+    <aside class="news-card">
+      <div class="panel-head"><h2>Noticias</h2><button class="ghost" type="button">⋯</button></div>
+      <div class="news-grid">
+        <article class="news-item"><div class="thumb">🧩</div><p>Salas de 2 jugadores en preparacion</p></article>
+        <article class="news-item"><div class="thumb">🏆</div><p>Ranking social activado</p></article>
+      </div>
+    </aside>
+  </section>
+
+  <section class="main-grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Juegos</h2>
+        <label class="search"><span>⌕</span><input id="gameSearch" type="search" placeholder="Search games..."></label>
+      </div>
+      <div class="games-grid" id="gamesGrid"></div>
+      <button class="ghost" type="button" style="width:100%;margin-top:18px">🎮 Ver todos los juegos</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Amigos online</h2><button class="ghost" id="refreshBtn" type="button">↻</button></div>
+      <label class="search" style="display:block;margin-top:14px"><span>⌕</span><input id="friendSearch" type="search" placeholder="Search friends..."></label>
+      <div class="friends-list" id="friendsList"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h2 id="statsTitle">Tu puntuacion</h2><button class="ghost" id="viewMineBtn" type="button">Ver la mia</button></div>
+      <div class="score-line"><span>Memoria:</span><span><strong id="wins">0</strong> wins / <strong id="losses">0</strong> defeats</span></div>
+      <div class="stats-grid">
+        <div class="stat-box"><span>Puntuacion total</span><strong id="score">0</strong></div>
+        <div class="stat-box"><span>Logros</span><strong id="achievements">0</strong></div>
+      </div>
+      <div class="score-line" style="display:block">
+        <strong>Rendimiento general</strong>
+        <div class="graph">
+          <div class="bar" style="--h:33%"></div><div class="bar" style="--h:58%"></div><div class="bar" style="--h:45%"></div><div class="bar" style="--h:76%"></div>
+          <div class="bar" style="--h:61%"></div><div class="bar" style="--h:86%"></div><div class="bar" style="--h:70%"></div><div class="bar" style="--h:91%"></div>
+        </div>
+      </div>
+      <div class="compare-card">
+        <div class="compare-head"><strong>Comparacion</strong><span id="compareFriendName">Elegi un amigo</span></div>
+        <div class="versus">
+          <div class="versus-player"><span id="youCompareName">Vos</span><strong id="youCompareScore">0</strong></div>
+          <div class="versus-mark">VS</div>
+          <div class="versus-player"><span id="friendCompareName">Amigo</span><strong id="friendCompareScore">0</strong></div>
+        </div>
+        <p class="leader-note" id="leaderNote">Toca VS en un amigo para comparar.</p>
+      </div>
+    </section>
+  </section>
+
+  <section class="memory" id="memory">
+    <div class="memory-top">
+      <div class="memory-title">
+        <h2>Memory Game</h2>
+        <p class="subtitle" style="text-align:left">Gana partidas para subir tu puntuacion real del servidor.</p>
+      </div>
+      <div class="memory-actions">
+        <button class="mode-btn active" type="button" data-size="4">Easy 4x4</button>
+        <button class="mode-btn" type="button" data-size="6">Medium 6x6</button>
+        <button class="mode-btn" type="button" data-size="8">Hard 8x8</button>
+        <button class="mode-btn" id="restartBtn" type="button">↻ Reiniciar</button>
+      </div>
+    </div>
+    <div class="memory-hud">
+      <div class="hud"><span>Movimientos</span><strong id="moves">0</strong></div>
+      <div class="hud"><span>Pares</span><strong id="pairs">0/8</strong></div>
+      <div class="hud"><span>Modo</span><strong id="modeLabel">Easy</strong></div>
+      <div class="hud"><span>Tiempo</span><strong id="timer">00:00</strong></div>
+    </div>
+    <div class="memory-board-wrap"><div class="memory-grid" id="memoryGrid"></div></div>
+  </section>
+</main>
+
+<section class="modal-backdrop" id="authModal" aria-hidden="true">
+  <div class="auth-card" role="dialog" aria-modal="true">
+    <div class="modal-head"><h2>Cuenta de jugador</h2><button class="ghost" id="closeAuthBtn" type="button">×</button></div>
+    <div class="modal-body">
+      <div class="provider-grid">
+        <button class="btn" data-provider="google" type="button">G Google</button>
+        <button class="btn" data-provider="discord" type="button">D Discord</button>
+      </div>
+      <div class="auth-tabs">
+        <button class="btn auth-tab active" data-auth-tab="login" type="button">Iniciar sesion</button>
+        <button class="btn auth-tab" data-auth-tab="register" type="button">Registrarse</button>
+      </div>
+      <form class="auth-form active" id="loginForm">
+        <div class="field"><label>Gmail o email</label><input id="loginEmail" type="email" placeholder="gamer@demo.com" autocomplete="email"></div>
+        <div class="field"><label>Contraseña</label><input id="loginPassword" type="password" placeholder="1234" autocomplete="current-password"></div>
+        <button class="form-submit" type="submit">Entrar</button>
+      </form>
+      <form class="auth-form" id="registerForm">
+        <div class="field"><label>Nombre gamer</label><input id="registerName" type="text" maxlength="18" placeholder="Tu nombre"></div>
+        <div class="field"><label>Gmail o email</label><input id="registerEmail" type="email" placeholder="tu@gmail.com" autocomplete="email"></div>
+        <div class="field"><label>Contraseña</label><input id="registerPassword" type="password" placeholder="Minimo 4 caracteres" autocomplete="new-password"></div>
+        <button class="form-submit" type="submit">Crear cuenta</button>
+      </form>
+      <p class="auth-note">Demo incluida: <strong>gamer@demo.com</strong> / <strong>1234</strong>. Google y Discord funcionan como cuenta local de proveedor; para OAuth real hay que agregar credenciales oficiales.</p>
+    </div>
+  </div>
+</section>
+
+<section class="modal-backdrop" id="chatModal" aria-hidden="true">
+  <div class="chat-card" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div><h2 id="chatTitle">Chat</h2><div class="status" id="chatStatusWrap"><span class="dot"></span><span id="chatStatus">En linea</span></div></div>
+      <button class="ghost" id="closeChatBtn" type="button">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="chat-messages" id="chatMessages"></div>
+      <form class="chat-compose" id="chatForm">
+        <input id="chatInput" type="text" placeholder="Escribi un mensaje...">
+        <button class="form-submit" type="submit">Enviar</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SECRET_CODE = "agosstiti_xdd235";
+const baseEmojis = ["🎮", "👾", "⭐", "🍓", "🐸", "🍕", "🎧", "🚗"];
+const secretEmojis = ["🌸", "🎀"];
+const games = [
+  { title: "Memory Match", icon: "🃏", rating: "4.8", players: "2", art: "linear-gradient(135deg,#4268ff,#9b5cff)" },
+  { title: "Pixel Brawl", icon: "🥊", rating: "4.2", players: "2", art: "linear-gradient(135deg,#1eb8ff,#65f0a2)" },
+  { title: "Cyber Runner", icon: "🏃", rating: "4.6", players: "2", art: "linear-gradient(135deg,#11192d,#d13cff)" },
+  { title: "Block Arena", icon: "🧱", rating: "4.1", players: "2", art: "linear-gradient(135deg,#30b0e6,#f8914a)" },
+  { title: "Soccer Duel", icon: "⚽", rating: "4.5", players: "2", art: "linear-gradient(135deg,#8ee85d,#20a6ff)" },
+  { title: "Ninja Dash", icon: "🥷", rating: "4.4", players: "2", art: "linear-gradient(135deg,#ff6a4d,#35144e)" }
+];
+
+const $ = selector => document.querySelector(selector);
+const els = {
+  particles: $("#particles"), gameSearch: $("#gameSearch"), friendSearch: $("#friendSearch"), gamesGrid: $("#gamesGrid"), friendsList: $("#friendsList"),
+  authBtn: $("#authBtn"), logoutBtn: $("#logoutBtn"), authModal: $("#authModal"), closeAuthBtn: $("#closeAuthBtn"), loginForm: $("#loginForm"), registerForm: $("#registerForm"),
+  topName: $("#topName"), topStatus: $("#topStatus"), topAvatar: $("#topAvatar"), playerName: $("#playerName"), playerStatus: $("#playerStatus"), playerAvatar: $("#playerAvatar"), playerLevel: $("#playerLevel"),
+  statsTitle: $("#statsTitle"), wins: $("#wins"), losses: $("#losses"), score: $("#score"), achievements: $("#achievements"), viewMineBtn: $("#viewMineBtn"),
+  compareFriendName: $("#compareFriendName"), youCompareName: $("#youCompareName"), youCompareScore: $("#youCompareScore"), friendCompareName: $("#friendCompareName"), friendCompareScore: $("#friendCompareScore"), leaderNote: $("#leaderNote"),
+  chatModal: $("#chatModal"), chatTitle: $("#chatTitle"), chatStatus: $("#chatStatus"), chatStatusWrap: $("#chatStatusWrap"), chatMessages: $("#chatMessages"), chatForm: $("#chatForm"), chatInput: $("#chatInput"), closeChatBtn: $("#closeChatBtn"),
+  memoryGrid: $("#memoryGrid"), moves: $("#moves"), pairs: $("#pairs"), modeLabel: $("#modeLabel"), timer: $("#timer"), toast: $("#toast"), refreshBtn: $("#refreshBtn"), restartBtn: $("#restartBtn")
+};
+
+let me = null;
+let players = [];
+let selectedFriend = null;
+let secretMode = false;
+let currentSize = 4;
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+let moves = 0;
+let matches = 0;
+let seconds = 0;
+let timer = null;
+let chatPoll = null;
+
+async function api(path, options = {}) {
+  const response = await fetch(path, {
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    ...options,
+    body: options.body ? JSON.stringify(options.body) : undefined
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Error inesperado.");
+  return data;
+}
+
+function showToast(message) {
+  els.toast.textContent = message;
+  els.toast.classList.add("show");
+  clearTimeout(showToast.timeout);
+  showToast.timeout = setTimeout(() => els.toast.classList.remove("show"), 2600);
+}
+
+function openModal(modal) {
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function closeModal(modal) {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+function renderGames(filter = "") {
+  const clean = filter.trim().toLowerCase();
+  els.gamesGrid.innerHTML = games.filter(game => game.title.toLowerCase().includes(clean)).map(game => `
+    <article class="game-card" data-game="${game.title}">
+      <div class="game-art" style="--art:${game.art}">${game.icon}</div>
+      <div class="game-body"><h3>${game.title}</h3><div class="meta"><span>⭐ ${game.rating}</span><span>👥 ${game.players}</span></div></div>
+    </article>
+  `).join("");
+  els.gamesGrid.querySelectorAll(".game-card").forEach(card => {
+    card.addEventListener("click", () => {
+      $("#memory").scrollIntoView({ behavior: "smooth" });
+      showToast(card.dataset.game === "Memory Match" ? "Memory listo para jugar." : "Ese juego llega pronto.");
+    });
+  });
+}
+
+function setParticles() {
+  const pool = secretMode ? ["🌸", "🎀", "✦", "✨"] : ["✦", "✧", "•", "⋆"];
+  els.particles.innerHTML = "";
+  for (let i = 0; i < 34; i++) {
+    const particle = document.createElement("span");
+    particle.className = "particle";
+    particle.textContent = pool[Math.floor(Math.random() * pool.length)];
+    particle.style.setProperty("--x", `${Math.random() * 100}vw`);
+    particle.style.setProperty("--size", `${.65 + Math.random() * 1.05}rem`);
+    particle.style.setProperty("--alpha", `${.16 + Math.random() * .34}`);
+    particle.style.setProperty("--duration", `${10 + Math.random() * 13}s`);
+    particle.style.setProperty("--delay", `${Math.random() * -16}s`);
+    els.particles.appendChild(particle);
+  }
+}
+
+function activateSecretMode() {
+  if (secretMode) return;
+  secretMode = true;
+  document.body.classList.add("secret");
+  setParticles();
+  startGame(currentSize);
+  showToast("Modo secreto activado.");
+}
+
+function renderMe() {
+  const logged = Boolean(me);
+  els.authBtn.textContent = logged ? "Cuenta" : "Login";
+  els.logoutBtn.classList.toggle("hidden", !logged);
+  els.topName.textContent = logged ? me.name : "Invitado";
+  els.topStatus.textContent = logged ? "En linea" : "Sin sesion";
+  els.topAvatar.textContent = logged ? me.avatar : "?";
+  els.playerName.textContent = logged ? me.name : "Invitado";
+  els.playerStatus.textContent = logged ? "Listo para jugar" : "Inicia sesion";
+  els.playerAvatar.textContent = logged ? me.avatar : "?";
+  els.playerLevel.textContent = `Nivel ${logged ? me.level : 0}`;
+  renderStats(me, true);
+  renderComparison(selectedFriend);
+}
+
+function renderStats(profile, mine = false) {
+  const safe = profile || { name: "Invitado", wins: 0, losses: 0, score: 0, achievements: 0 };
+  els.statsTitle.textContent = mine ? "Tu puntuacion" : `Puntuacion de ${safe.name}`;
+  els.wins.textContent = safe.wins;
+  els.losses.textContent = safe.losses;
+  els.score.textContent = safe.score;
+  els.achievements.textContent = safe.achievements;
+  els.viewMineBtn.style.display = mine ? "none" : "inline-block";
+}
+
+function renderFriends(filter = "") {
+  const clean = filter.trim().toLowerCase();
+  els.friendsList.innerHTML = players.filter(player => player.name.toLowerCase().includes(clean)).map(player => `
+    <article class="friend ${player.online ? "" : "offline"}">
+      <div class="mini-avatar">${player.avatar}</div>
+      <div><strong>${player.name}</strong><div class="status"><span class="dot"></span><small>${player.online ? "En linea" : "Desconectado"}</small></div></div>
+      <button class="chat-btn" data-chat="${player.id}" type="button">Chat</button>
+      <button class="chat-btn" data-vs="${player.id}" type="button">VS</button>
+    </article>
+  `).join("");
+  els.friendsList.querySelectorAll("[data-chat]").forEach(button => button.addEventListener("click", () => openChat(button.dataset.chat)));
+  els.friendsList.querySelectorAll("[data-vs]").forEach(button => button.addEventListener("click", () => {
+    selectedFriend = players.find(player => player.id === button.dataset.vs);
+    renderStats(selectedFriend, false);
+    renderComparison(selectedFriend);
+  }));
+}
+
+function renderComparison(friend) {
+  const mineScore = me?.score || 0;
+  els.youCompareName.textContent = me?.name || "Vos";
+  els.youCompareScore.textContent = mineScore;
+  els.compareFriendName.textContent = friend ? friend.name : "Elegi un amigo";
+  els.friendCompareName.textContent = friend ? friend.name : "Amigo";
+  els.friendCompareScore.textContent = friend ? friend.score : 0;
+  if (!friend) {
+    els.leaderNote.textContent = "Toca VS en un amigo para comparar.";
+  } else if (mineScore === friend.score) {
+    els.leaderNote.textContent = "Estan empatados. Eso pide revancha.";
+  } else if (mineScore > friend.score) {
+    els.leaderNote.textContent = `${me.name} va ganando por ${mineScore - friend.score} puntos.`;
+  } else {
+    els.leaderNote.textContent = `${friend.name} te pasa por ${friend.score - mineScore} puntos.`;
+  }
+}
+
+async function refreshPlayers() {
+  if (!me) {
+    players = [];
+    renderFriends();
+    return;
+  }
+  const data = await api("/api/players");
+  me = data.me;
+  players = data.players;
+  renderMe();
+  renderFriends(els.friendSearch.value);
+}
+
+async function boot() {
+  try {
+    const session = await api("/api/session");
+    me = session.user;
+    if (me) await refreshPlayers();
+  } catch (error) {
+    me = null;
+  }
+  renderMe();
+  renderGames();
+  renderFriends();
+}
+
+async function openChat(friendId) {
+  if (!me) return openModal(els.authModal);
+  selectedFriend = players.find(player => player.id === friendId);
+  els.chatTitle.textContent = `Chat con ${selectedFriend.name}`;
+  els.chatStatus.textContent = selectedFriend.online ? "En linea" : "Desconectado";
+  els.chatStatusWrap.classList.toggle("offline", !selectedFriend.online);
+  openModal(els.chatModal);
+  await loadMessages();
+  clearInterval(chatPoll);
+  chatPoll = setInterval(loadMessages, 2200);
+  els.chatInput.focus();
+}
+
+async function loadMessages() {
+  if (!selectedFriend || !els.chatModal.classList.contains("open")) return;
+  const data = await api(`/api/messages?friendId=${encodeURIComponent(selectedFriend.id)}`);
+  els.chatMessages.innerHTML = data.messages.map(message => {
+    const mine = message.from === me.id;
+    const author = mine ? me.name : selectedFriend.name;
+    const time = new Date(message.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    return `<div class="message ${mine ? "mine" : ""}"><small>${author} · ${time}</small>${escapeHtml(message.text)}</div>`;
+  }).join("");
+  els.chatMessages.scrollTop = els.chatMessages.scrollHeight;
+}
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[char]));
+}
+
+function shuffle(items) {
+  return [...items].sort(() => Math.random() - .5);
+}
+
+function buildDeck(size) {
+  const totalPairs = size * size / 2;
+  const pool = secretMode ? [...baseEmojis, ...secretEmojis] : baseEmojis;
+  const selected = [];
+  for (let i = 0; i < totalPairs; i++) selected.push(pool[i % pool.length]);
+  return shuffle([...selected, ...selected]);
+}
+
+function startTimer() {
+  if (timer) return;
+  timer = setInterval(() => {
+    seconds++;
+    els.timer.textContent = `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(timer);
+  timer = null;
+}
+
+function startGame(size = currentSize) {
+  currentSize = Number(size);
+  const deck = buildDeck(currentSize);
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+  moves = 0;
+  matches = 0;
+  seconds = 0;
+  stopTimer();
+  els.timer.textContent = "00:00";
+  els.moves.textContent = "0";
+  els.pairs.textContent = `0/${deck.length / 2}`;
+  els.modeLabel.textContent = currentSize === 4 ? "Easy" : currentSize === 6 ? "Medium" : "Hard";
+  els.memoryGrid.style.setProperty("--cols", currentSize);
+  els.memoryGrid.innerHTML = deck.map((emoji, index) => `
+    <button class="memory-card" type="button" data-emoji="${emoji}" data-index="${index}">
+      <span class="memory-card-inner"><span class="face front"></span><span class="face back">${emoji}</span></span>
+    </button>
+  `).join("");
+  els.memoryGrid.querySelectorAll(".memory-card").forEach(card => card.addEventListener("click", () => flipCard(card)));
+  document.querySelectorAll(".mode-btn[data-size]").forEach(button => button.classList.toggle("active", Number(button.dataset.size) === currentSize));
+}
+
+function flipCard(card) {
+  if (lockBoard || card === firstCard || card.classList.contains("matched")) return;
+  startTimer();
+  card.classList.add("flipped");
+  if (!firstCard) {
+    firstCard = card;
+    return;
+  }
+  secondCard = card;
+  lockBoard = true;
+  moves++;
+  els.moves.textContent = moves;
+  firstCard.dataset.emoji === secondCard.dataset.emoji ? markMatch() : markMiss();
+}
+
+function markMatch() {
+  setTimeout(async () => {
+    firstCard.classList.add("matched");
+    secondCard.classList.add("matched");
+    matches++;
+    els.pairs.textContent = `${matches}/${currentSize * currentSize / 2}`;
+    resetTurn();
+    if (matches === currentSize * currentSize / 2) await winGame();
+  }, 260);
+}
+
+function markMiss() {
+  firstCard.classList.add("shake");
+  secondCard.classList.add("shake");
+  setTimeout(() => {
+    firstCard.classList.remove("flipped", "shake");
+    secondCard.classList.remove("flipped", "shake");
+    resetTurn();
+  }, 760);
+}
+
+function resetTurn() {
+  firstCard = null;
+  secondCard = null;
+  lockBoard = false;
+}
+
+async function winGame() {
+  stopTimer();
+  const bonus = Math.max(90, currentSize * currentSize * 21 - moves * 3);
+  if (!me) {
+    showToast("Ganaste. Inicia sesion para guardar puntuacion.");
+    return;
+  }
+  const data = await api("/api/score", { method: "POST", body: { wins: 1, score: bonus } });
+  me = data.user;
+  renderMe();
+  renderComparison(selectedFriend);
+  showToast(`Ganaste Memory. +${bonus} puntos guardados.`);
+}
+
+els.authBtn.addEventListener("click", () => openModal(els.authModal));
+els.closeAuthBtn.addEventListener("click", () => closeModal(els.authModal));
+els.logoutBtn.addEventListener("click", async () => {
+  await api("/api/auth/logout", { method: "POST" });
+  me = null;
+  players = [];
+  selectedFriend = null;
+  renderMe();
+  renderFriends();
+  showToast("Sesion cerrada.");
+});
+
+document.querySelectorAll(".auth-tab").forEach(tab => tab.addEventListener("click", () => {
+  document.querySelectorAll(".auth-tab").forEach(item => item.classList.toggle("active", item === tab));
+  els.loginForm.classList.toggle("active", tab.dataset.authTab === "login");
+  els.registerForm.classList.toggle("active", tab.dataset.authTab === "register");
+}));
+
+document.querySelectorAll("[data-provider]").forEach(button => button.addEventListener("click", async () => {
+  try {
+    const data = await api("/api/auth/provider", { method: "POST", body: { provider: button.dataset.provider } });
+    me = data.user;
+    closeModal(els.authModal);
+    await refreshPlayers();
+    showToast(data.note);
+  } catch (error) {
+    showToast(error.message);
+  }
+}));
+
+els.loginForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  try {
+    const data = await api("/api/auth/login", { method: "POST", body: { email: $("#loginEmail").value, password: $("#loginPassword").value } });
+    me = data.user;
+    closeModal(els.authModal);
+    await refreshPlayers();
+    showToast(`Bienvenido, ${me.name}.`);
+  } catch (error) {
+    showToast(error.message);
+  }
+});
+
+els.registerForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  try {
+    const data = await api("/api/auth/register", { method: "POST", body: { name: $("#registerName").value, email: $("#registerEmail").value, password: $("#registerPassword").value } });
+    me = data.user;
+    closeModal(els.authModal);
+    await refreshPlayers();
+    showToast(`Cuenta creada: ${me.name}.`);
+  } catch (error) {
+    showToast(error.message);
+  }
+});
+
+els.chatForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const text = els.chatInput.value.trim();
+  if (!text || !selectedFriend) return;
+  els.chatInput.value = "";
+  await api("/api/messages", { method: "POST", body: { to: selectedFriend.id, text } });
+  await loadMessages();
+});
+
+els.closeChatBtn.addEventListener("click", () => {
+  closeModal(els.chatModal);
+  clearInterval(chatPoll);
+});
+
+els.authModal.addEventListener("click", event => { if (event.target === els.authModal) closeModal(els.authModal); });
+els.chatModal.addEventListener("click", event => { if (event.target === els.chatModal) closeModal(els.chatModal); });
+els.friendSearch.addEventListener("input", event => renderFriends(event.target.value));
+els.gameSearch.addEventListener("input", event => {
+  if (event.target.value === SECRET_CODE) activateSecretMode();
+  renderGames(event.target.value === SECRET_CODE ? "" : event.target.value);
+});
+els.viewMineBtn.addEventListener("click", () => renderStats(me, true));
+els.refreshBtn.addEventListener("click", () => refreshPlayers().catch(error => showToast(error.message)));
+els.restartBtn.addEventListener("click", () => startGame(currentSize));
+document.querySelectorAll(".mode-btn[data-size]").forEach(button => button.addEventListener("click", () => startGame(button.dataset.size)));
+
+setInterval(() => {
+  if (me) api("/api/heartbeat", { method: "POST" }).then(refreshPlayers).catch(() => {});
+}, 12000);
+
+setParticles();
+boot();
+startGame(4);
+</script>
+</body>
+</html>

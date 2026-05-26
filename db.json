@@ -1,0 +1,148 @@
+{
+  "users": [
+    {
+      "id": "email-5fe20a3f80788454b16a97c7",
+      "email": "gamer@demo.com",
+      "name": "GamerPro123",
+      "avatar": "G",
+      "provider": "email",
+      "passwordHash": "145768cd99d7ab5a0806f7ad98f0ee4c9bd404ade1bde7213bb3b8a3ba6aab91",
+      "passwordSalt": "fbfe5951429c420ee9789143cfaeeaae",
+      "level": 18,
+      "wins": 18,
+      "losses": 11,
+      "score": 1560,
+      "achievements": 17,
+      "lastSeen": 1779835392921,
+      "createdAt": 1779835392893
+    },
+    {
+      "id": "bot-fran",
+      "name": "Fran",
+      "avatar": "F",
+      "provider": "bot",
+      "email": "fran@bot.local",
+      "level": 16,
+      "wins": 21,
+      "losses": 9,
+      "score": 1480,
+      "achievements": 14
+    },
+    {
+      "id": "bot-nico",
+      "name": "Nico",
+      "avatar": "N",
+      "provider": "bot",
+      "email": "nico@bot.local",
+      "level": 22,
+      "wins": 31,
+      "losses": 12,
+      "score": 2080,
+      "achievements": 21
+    },
+    {
+      "id": "bot-valen",
+      "name": "Valen",
+      "avatar": "V",
+      "provider": "bot",
+      "email": "valen@bot.local",
+      "level": 12,
+      "wins": 12,
+      "losses": 14,
+      "score": 910,
+      "achievements": 8
+    },
+    {
+      "id": "bot-agos",
+      "name": "Agos",
+      "avatar": "A",
+      "provider": "bot",
+      "email": "agos@bot.local",
+      "level": 27,
+      "wins": 42,
+      "losses": 10,
+      "score": 2740,
+      "achievements": 29
+    },
+    {
+      "id": "bot-tomi",
+      "name": "Tomi",
+      "avatar": "T",
+      "provider": "bot",
+      "email": "tomi@bot.local",
+      "level": 15,
+      "wins": 19,
+      "losses": 18,
+      "score": 1320,
+      "achievements": 12
+    },
+    {
+      "id": "bot-luna",
+      "name": "Luna",
+      "avatar": "L",
+      "provider": "bot",
+      "email": "luna@bot.local",
+      "level": 19,
+      "wins": 26,
+      "losses": 11,
+      "score": 1790,
+      "achievements": 18
+    },
+    {
+      "id": "google-be06cefde1af12be9a71b6d6",
+      "email": "google.player@demo.local",
+      "name": "Google Player",
+      "avatar": "G",
+      "provider": "google",
+      "passwordHash": null,
+      "passwordSalt": null,
+      "level": 5,
+      "wins": 3,
+      "losses": 1,
+      "score": 420,
+      "achievements": 3,
+      "lastSeen": 1779835676299,
+      "createdAt": 1779835392924
+    }
+  ],
+  "sessions": {
+    "c115d7f5bba35581bff285ab": {
+      "userId": "email-5fe20a3f80788454b16a97c7",
+      "createdAt": 1779835392911,
+      "lastSeen": 1779835392921
+    },
+    "6510f11885123218ae759146": {
+      "userId": "google-be06cefde1af12be9a71b6d6",
+      "createdAt": 1779835392924,
+      "lastSeen": 1779835392924
+    },
+    "d3087c0d4a7747059c0e45cb": {
+      "userId": "google-be06cefde1af12be9a71b6d6",
+      "createdAt": 1779835446331,
+      "lastSeen": 1779835676299
+    }
+  },
+  "messages": [
+    {
+      "id": "363d60b71b75f724d8b554e8",
+      "from": "bot-fran",
+      "to": null,
+      "text": "Sale un Memory rapido?",
+      "createdAt": 1779828126086
+    },
+    {
+      "id": "1103c519d0c2461acb6a884c",
+      "from": "bot-agos",
+      "to": null,
+      "text": "El modo secreto quedo muy lindo.",
+      "createdAt": 1779830526086
+    },
+    {
+      "id": "b8ffc178bd665651a70f72a0",
+      "from": "bot-luna",
+      "to": null,
+      "text": "Te quiero ver en una sala de 2.",
+      "createdAt": 1779833226086
+    }
+  ]
+}
